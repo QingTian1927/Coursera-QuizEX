@@ -13,8 +13,9 @@ function scrapeCoursera() {
             (index + 1).toString();
 
         const questionText =
-            group.querySelector('[data-testid="legend"] .rc-CML p')?.innerText.trim() ||
-            "UNKNOWN QUESTION";
+            group.querySelector(
+              '[data-testid="legend"] [id^="prompt-"] [data-testid="cml-viewer"]'
+            )?.innerText.trim() || "UNKNOWN QUESTION";
 
         const choiceNodes = group.querySelectorAll('.rc-Option label');
         
